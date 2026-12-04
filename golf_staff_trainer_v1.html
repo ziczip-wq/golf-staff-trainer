@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18352e">
+<title>GOLF STAFF TRAINER</title>
+<style>
+:root{--green:#18352e;--green2:#285447;--paper:#f4f6f3;--ink:#1d2925;--muted:#66736d;--line:#dce4de;--white:#fff;--gold:#e8bd62}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
+header{background:var(--green);color:white;padding:20px 18px 18px;padding-top:calc(18px + env(safe-area-inset-top));}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:800;color:#d8e7dd}.hero{font-size:24px;font-weight:800;margin:8px 0 3px}.sub{font-size:12px;color:#d0ddd5}
+main{max-width:760px;margin:auto;padding:14px 14px 94px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #14251b08}
+.section-title{font-size:17px;font-weight:800;margin:4px 0 10px}.muted{color:var(--muted);font-size:12px}.progress{height:8px;background:#e8eee9;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:#5c9278;width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid var(--line);background:#fff;border-radius:15px;padding:14px;text-align:left;min-height:105px;color:var(--ink)}.tile b{display:block;font-size:15px;margin:5px 0}.tile span{font-size:12px;color:var(--muted)}.emoji{font-size:22px}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:750;width:100%;margin-top:10px}.secondary{background:#edf3ee;color:var(--green);border:1px solid #d5e1d8;border-radius:11px;padding:10px 12px;font-weight:700}.choice{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;color:var(--ink)}.choice.selected{border:2px solid var(--green);background:#f0f6f1}.choice.correct{border:2px solid #39865e;background:#eef8f1}.choice.wrong{border:2px solid #bd5c50;background:#fff3f1}
+.tag{display:inline-block;background:#edf3ee;color:#315847;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;margin:2px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.hidden{display:none!important}.bar{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}.bar button{border:0;background:none;color:#69766f;font-size:10px;padding:5px 3px;min-width:55px}.bar button.active{color:var(--green);font-weight:800}.bar strong{display:block;font-size:19px;line-height:1.25}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:16px 0 5px}.answer{background:#f0f5f1;border-left:4px solid #5d8c70;padding:11px 12px;border-radius:8px;margin-top:12px;font-size:13px}.small{font-size:13px}.metric{font-size:26px;font-weight:850;color:var(--green)}.listrow{padding:11px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;background:white;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">GOLF STAFF TRAINER <span style="float:right">v1.0</span></div><div class="hero">毎日5分、接客力を鍛える。</div><div class="sub">基礎知識・主要4メーカー・シャフト・フィッティング</div></header>
+<main>
+<section id="home">
+ <div class="panel">
+  <div class="row"><div><div class="muted">TODAY'S MISSION</div><div class="section-title">今日の5分トレーニング</div></div><span class="tag">初級</span></div>
+  <div class="row"><span class="muted">学習問題の正答率</span><b id="homeRate">0%</b></div><div class="progress"><i id="homeProgress"></i></div>
+  <button class="primary" onclick="startDaily()">今日の学習を始める</button>
+ </div>
+ <div class="section-title">学習メニュー</div>
+ <div class="grid">
+  <button class="tile" onclick="show('learn')"><div class="emoji">📘</div><b>基礎知識</b><span>クラブ・用語・弾道</span></button>
+  <button class="tile" onclick="show('maker')"><div class="emoji">🏷️</div><b>メーカー研究</b><span>PING / TM / Callaway / DUNLOP</span></button>
+  <button class="tile" onclick="show('fit')"><div class="emoji">📊</div><b>フィッティング</b><span>数値を読んで提案する</span></button>
+  <button class="tile" onclick="show('test')"><div class="emoji">🎯</div><b>確認テスト</b><span>5問で理解度チェック</span></button>
+ </div>
+ <div class="panel"><div class="row"><b>学習の記録</b><span class="tag">端末内に保存</span></div><div class="grid" style="margin-top:10px"><div><div class="metric" id="totalAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="totalCorrect">0</div><div class="muted">正解数</div></div></div><p class="muted">学習記録はこのiPhoneのブラウザ内に保存されます。ブラウザのデータ消去や端末変更に備えて、記録のバックアップをおすすめします。</p><button class="secondary" onclick="exportData()">学習記録をバックアップ</button> <button class="secondary" onclick="document.getElementById('importFile').click()">バックアップを復元</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>
+</section>
+<section id="learn" class="hidden">
+ <div class="section-title">基礎知識</div><p class="muted">まずは「意味」と「接客での使い方」をセットで覚えましょう。</p><div id="learnCards"></div>
+</section>
+<section id="maker" class="hidden">
+ <div class="section-title">主要4メーカー研究</div><p class="muted">メーカー全体の傾向は入口です。モデルごとの性能は必ず個別に確認します。</p>
+ <div class="grid">
+ <button class="tile" onclick="makerDetail('PING')"><div class="emoji">🔵</div><b>PING</b><span>フィッティング・モデル選び</span></button>
+ <button class="tile" onclick="makerDetail('TaylorMade')"><div class="emoji">🔴</div><b>TaylorMade</b><span>ヘッド・弾道・シャフト</span></button>
+ <button class="tile" onclick="makerDetail('Callaway')"><div class="emoji">🟢</div><b>Callaway</b><span>設計技術・モデル比較</span></button>
+ <button class="tile" onclick="makerDetail('DUNLOP')"><div class="emoji">🟡</div><b>DUNLOP</b><span>XXIO・SRIXON・Cleveland</span></button>
+ </div><div id="makerDetail" class="panel hidden"></div>
+ <div class="panel"><b>シャフトの基礎</b><p class="small">シャフトは「硬さ」だけで選びません。重量・長さ・トルク・キックポイント・振り心地、そして実際の打点や弾道を合わせて判断します。</p><div class="listrow"><b>重量</b><div class="muted">振りやすさ、テンポ、打点の安定に関係</div></div><div class="listrow"><b>フレックス（R / SR / Sなど）</b><div class="muted">硬さの目安。メーカー間で完全には統一されていない</div></div><div class="listrow"><b>トルク</b><div class="muted">シャフトのねじれやすさの目安</div></div><div class="listrow"><b>キックポイント</b><div class="muted">シャフトがしなる位置の目安。単独で弾道を決めつけない</div></div></div>
+</section>
+<section id="fit" class="hidden">
+ <div class="section-title">フィッティング実践</div>
+ <div class="panel"><span class="tag">基本の順番</span><h2>いきなり商品を勧めない</h2><ol class="small"><li>悩み・目標・使用クラブを聞く</li><li>現在のクラブで基準データを取る</li><li>打点・方向・高さ・スピンなどを確認</li><li>原因の仮説を立てる</li><li>ヘッドやシャフトを一つずつ比較</li><li>数値と本人の感覚を合わせて提案</li></ol></div>
+ <div class="panel"><h2>TrackManなどで見る主な数値</h2><div class="listrow"><b>ヘッドスピード</b><div class="muted">クラブヘッドが動く速さ。飛距離の要素の一つ。</div></div><div class="listrow"><b>ボールスピード</b><div class="muted">ボールが飛び出す速さ。ミート効率も考える。</div></div><div class="listrow"><b>打ち出し角</b><div class="muted">ボールが地面から何度の角度で飛び出したか。</div></div><div class="listrow"><b>スピン量</b><div class="muted">ボールの回転数。打ち出し角や打点と合わせて判断。</div></div><div class="listrow"><b>アタックアングル</b><div class="muted">インパクト時のヘッドの上向き・下向きの動き。</div></div><div class="listrow"><b>フェース角・クラブパス</b><div class="muted">フェースの向きとヘッド軌道。左右の打ち出し・曲がりを考える材料。</div></div></div>
+ <div class="panel"><h2>ケーススタディ</h2><p><b>相談：</b>「ドライバーの球が高く、思ったほど飛ばない」</p><p class="small">最初に確認したいのは？</p><div id="caseChoices"></div><div id="caseResult"></div></div>
+</section>
+<section id="test" class="hidden">
+ <div class="row"><div class="section-title">5問クイックテスト</div><span class="tag">約3〜5分</span></div><div id="quizArea"><p class="small">基礎・メーカー・フィッティングから5問を出題します。</p><button class="primary" onclick="beginQuiz()">テスト開始</button></div>
+</section>
+<section id="record" class="hidden">
+ <div class="section-title">学習記録</div><div class="panel"><div class="grid"><div><div class="metric" id="recordAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="recordRate">0%</div><div class="muted">正答率</div></div></div><p id="recordHint" class="small"></p></div>
+ <div class="panel"><b>復習のコツ</b><p class="small">間違えた問題は、答えを読むだけでなく「なぜ他の選択肢ではないのか」を説明してみましょう。接客で使える知識に変わります。</p></div>
+</section>
+<footer>GOLF STAFF TRAINER v1.0 · 学習用コンテンツ</footer>
+</main>
+<nav class="bar">
+ <button class="active" data-tab="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
+ <button data-tab="learn" onclick="show('learn')"><strong>▤</strong>基礎</button>
+ <button data-tab="maker" onclick="show('maker')"><strong>◈</strong>メーカー</button>
+ <button data-tab="fit" onclick="show('fit')"><strong>◉</strong>フィット</button>
+ <button data-tab="test" onclick="show('test')"><strong>✓</strong>テスト</button>
+ <button data-tab="record" onclick="show('record')"><strong>▥</strong>記録</button>
+</nav>
+<script>
+const lessons=[
+["ロフト角","フェース面の傾き。一般にロフトが大きいほどボールは上がりやすく、スピンにも影響します。","接客では「球が上がらない」だけでロフトを増やすと決めず、打点や入射角、スピンも確認します。"],
+["ライ角","クラブを構えたときのシャフトと地面の角度。インパクト時のソールの当たり方や方向性に関係します。","身長だけで決めず、実際の打点・ソールの接地や弾道を確認します。"],
+["フレックス","シャフトの硬さを示す表記。L・A・R・SR・S・Xなどがあります。","Rだから柔らかい、Sだから誰でも合う、とは限りません。重量や振り心地も比較します。"],
+["キックポイント","シャフトがしなる位置の傾向を示す言葉。先・中・手元などで表します。","キックポイントだけで弾道やタイミングを断定しないことが大切です。"],
+["トルク","シャフトのねじれやすさを表す数値の目安。","数値だけで良し悪しを決めず、重量や振り心地と一緒に確認します。"],
+["スピン量","ボールにかかる回転数。高さ・滞空時間・落下後のランなどに影響します。","多すぎる／少なすぎるの判断は、ヘッドスピード・打ち出し角・打点とセットで行います。"],
+["ミート率","ボールスピードをヘッドスピードで割った効率の目安。","ヘッドスピードだけでなく、芯に当たっているかを考える手掛かりです。"],
+["バウンス角","ウェッジのソールの出っ張り具合を角度で表したもの。","入射角や砂・芝の状態、打ち方に合うかを確認します。"],
+["慣性モーメント（MOI）","芯を外したときにヘッドがブレにくい性質を示す指標の一つ。","ミスへの強さを説明する材料ですが、数値だけで打ちやすさは決まりません。"],
+["キックポイントとフレックスの違い","フレックスは硬さの目安、キックポイントはしなる位置の傾向です。","別の性質です。硬さが同じでも振り心地が違うことがあります。"]
+];
+const questions=[
+{q:"ロフト角とは何を表す？",o:["フェース面の傾き","シャフトの重さ","グリップの太さ","ヘッドの体積"],a:0,e:"ロフト角はフェース面の傾き。打ち出しやスピンに関係します。"},
+{q:"シャフト選びで適切なのは？",o:["Sなら必ず飛ぶ","Rなら初心者専用","重量・硬さ・振り心地・打点を合わせて比較","ヘッドスピードだけで決める"],a:2,e:"フレックスだけで決めず、複数の要素と実際の結果を見ます。"},
+{q:"トルクの説明として近いものは？",o:["シャフトの長さ","シャフトのねじれやすさの目安","ヘッドの重さ","フェースの角度"],a:1,e:"トルクはシャフトのねじれやすさの目安です。"},
+{q:"フィッティングの最初に行うことは？",o:["高価格モデルを勧める","すぐシャフトを硬くする","悩み・目標・使用クラブを聞く","ロフトを決める"],a:2,e:"まず目的と現状を把握し、基準となる状態を確認します。"},
+{q:"PINGの公式フィッティングで重視される要素は？",o:["色だけで選ぶ","モデル・シャフト・ライ角などを段階的に検討","価格だけで決める","全員同じスペックにする"],a:1,e:"PINGはカルテ作成、モデル、シャフト、ライ角、グリップなどを検討します。"},
+{q:"高弾道で飛距離が出ない相談。最初にすべきことは？",o:["必ずロフトを立てる","必ずSシャフトにする","打点・打ち出し角・スピン量などを確認","すぐ新製品に買い替える"],a:2,e:"高弾道の原因は一つではありません。データと打点を見て仮説を立てます。"},
+{q:"ヘッドスピードとボールスピードの違いは？",o:["同じ意味","前者はヘッド、後者はボールの速さ","前者はボールの回転","後者はクラブの重さ"],a:1,e:"ヘッドスピードはクラブヘッド、ボールスピードは打ち出されたボールの速度です。"},
+{q:"ライ角が合っているか確認する方法の一つは？",o:["ヘッドの色を見る","ソールの接地や打点・弾道を確認する","価格を比較する","シャフトのロゴを見る"],a:1,e:"ソールの当たり方や打点・弾道などを確認します。"},
+{q:"TaylorMadeのフィッティングで確認する内容として適切なのは？",o:["カウンセリング、状態チェック、シャフト・ヘッド比較","身長だけで決める","発売年だけで決める","全員同じシャフトにする"],a:0,e:"悩みのヒアリング、計測、ヘッドやシャフトの比較、最終提案という流れです。"},
+{q:"メーカーの商品知識を覚える際に正しい考え方は？",o:["メーカーの全モデルは同じ性能","メーカーのイメージだけで断定","モデル・年度・スペックごとに確認","価格だけ覚える"],a:2,e:"メーカー全体の傾向と個別モデルの性能は分けて覚えます。"}
+];
+const makerInfo={
+"PING":{title:"フィッティングを軸に理解する",body:"モデル選びだけでなく、シャフト、ライ角、長さ、グリップなどを段階的に合わせる考え方を学びます。特にカラーコード（ライ角の目安）や、ヘッドモデルごとの寛容性・操作性の違いを確認しましょう。",learn:"接客での着眼点：現在のクラブ、希望弾道、打点、身長・手首から床までの長さ、試打時の感覚。",url:"https://www.clubping.jp/fitting/about"},
+"TaylorMade":{title:"弾道データとシャフト比較を理解する",body:"ヘッドの形状・調整機能・重心設計などに加え、シャフトの重量や特性を含めて比較します。モデル名だけで性能を決めつけず、対象モデルの公式スペックを確認します。",learn:"接客での着眼点：打ち出し角、スピン量、打点、方向性、振り心地。",url:"https://www.taylormadegolf.jp/custom-fitting.html"},
+"Callaway":{title:"モデルごとの設計と打ちやすさを比較する",body:"ドライバー・フェアウェイウッド・アイアンそれぞれで、ヘッド形状、調整機能、フェース技術、モデルの対象ゴルファーを整理します。シリーズ名だけで性能を決めず、年度別の公式情報を確認しましょう。",learn:"接客での着眼点：ミスの傾向、球の高さ、つかまり、打点のばらつき、構えやすさ。",url:"https://www.callawaygolf.jp/"},
+"DUNLOP":{title:"XXIO・SRIXON・Clevelandを分けて理解する",body:"DUNLOPではブランドごとに対象ゴルファーやクラブの考え方が異なります。XXIO、SRIXON、Cleveland Golfを混同せず、モデルごとのヘッド設計と純正・カスタムシャフトを確認しましょう。",learn:"接客での着眼点：求めるやさしさ・操作性・飛距離、ヘッドとシャフトの組み合わせ、カスタム対応。",url:"https://sports.dunlop.co.jp/golf/service/custommade_club/"}
+};
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem("gst_v1")||'{"answered":0,"correct":0,"history":[]}')}catch(e){return {answered:0,correct:0,history:[]}}}
+function save(){localStorage.setItem("gst_v1",JSON.stringify(state));refresh()}
+function refresh(){let rate=state.answered?Math.round(state.correct/state.answered*100):0;["homeRate","recordRate"].forEach(id=>document.getElementById(id).textContent=rate+"%");document.getElementById("homeProgress").style.width=rate+"%";["totalAnswered","recordAnswered"].forEach(id=>document.getElementById(id).textContent=state.answered);document.getElementById("totalCorrect").textContent=state.correct;document.getElementById("recordHint").textContent=state.answered?`これまで${state.answered}問に回答し、${state.correct}問正解しました。苦手なテーマを繰り返しましょう。`:"まだ記録はありません。まずは今日の5分学習から始めましょう。"}
+function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".bar button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));refresh();window.scrollTo(0,0)}
+function renderLessons(){document.getElementById("learnCards").innerHTML=lessons.map((l,i)=>`<details class="panel"><summary><b>${l[0]}</b></summary><p class="small">${l[1]}</p><div class="answer"><b>接客での使い方</b><br>${l[2]}</div></details>`).join("")}
+function makerDetail(name){let m=makerInfo[name];let d=document.getElementById("makerDetail");d.classList.remove("hidden");d.innerHTML=`<span class="tag">${name}</span><h2>${m.title}</h2><p class="small">${m.body}</p><div class="answer">${m.learn}</div><p><a href="${m.url}" target="_blank" rel="noopener">公式情報を確認する ↗</a></p>`;d.scrollIntoView({behavior:"smooth",block:"start"})}
+function buildCase(){let opts=["打点・打ち出し角・スピン量・現在のクラブを確認する","必ずロフトを立てる","必ず硬いシャフトに交換する"];document.getElementById("caseChoices").innerHTML=opts.map((x,i)=>`<button class="choice" onclick="caseAnswer(${i})">${i+1}. ${x}</button>`).join("")}
+function caseAnswer(i){document.querySelectorAll("#caseChoices .choice").forEach((b,j)=>b.classList.toggle(j===0?"correct":"",j===0));document.getElementById("caseResult").innerHTML=`<div class="answer"><b>${i===0?"正解です！":"正解は1です。"}</b><br>高弾道の原因は、打点・ロフト・入射角・スピンなど複数考えられます。まず現状を測定してから比較します。</div>`}
+let quiz=[],qi=0,score=0;
+function beginQuiz(){quiz=[...questions].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;drawQuestion()}
+function drawQuestion(){let q=quiz[qi];document.getElementById("quizArea").innerHTML=`<div class="muted">QUESTION ${qi+1} / 5</div><div class="progress"><i style="width:${qi*20}%"></i></div><h2 style="margin-top:15px">${q.q}</h2>${q.o.map((x,i)=>`<button class="choice" onclick="choose(${i})">${["A","B","C","D"][i]}. ${x}</button>`).join("")}<div id="feedback"></div>`}
+function choose(i){let q=quiz[qi];let buttons=[...document.querySelectorAll("#quizArea .choice")];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});let ok=i===q.a;if(ok)score++;state.answered++;if(ok)state.correct++;state.history.push({q:q.q,ok,date:new Date().toISOString()});save();document.getElementById("feedback").innerHTML=`<div class="answer"><b>${ok?"正解！":"惜しい！"}</b><br>${q.e}</div><button class="primary" onclick="nextQuestion()">${qi===4?"結果を見る":"次の問題へ"}</button>`}
+function nextQuestion(){qi++;if(qi<5)drawQuestion();else document.getElementById("quizArea").innerHTML=`<div class="panel"><div class="muted">RESULT</div><div class="metric">${score} / 5 問正解</div><p>${score>=4?"よくできました。接客で説明できるか声に出して復習しましょう。": "間違えた問題の解説を読み、もう一度挑戦しましょう。"}</p><button class="primary" onclick="beginQuiz()">もう一度テスト</button><button class="secondary" onclick="show('record')">学習記録を見る</button></div>`}
+function startDaily(){show("test");beginQuiz()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="golf-staff-trainer-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(typeof x.answered!=="number"||typeof x.correct!=="number")throw Error();state=x;save();alert("学習記録を復元しました。")}catch(err){alert("バックアップファイルを読み込めませんでした。")}};r.readAsText(f)}
+renderLessons();buildCase();refresh();
+</script>
+</body></html>
