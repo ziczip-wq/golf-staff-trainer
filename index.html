@@ -21,7 +21,7 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10
 </style>
 </head>
 <body>
-<header><div class="brand">GOLF STAFF TRAINER <span style="float:right">v1.4</span></div><div class="hero">毎日5分、接客力を鍛える。</div><div class="sub">基礎知識・主要メーカー・ボール・フィッティング</div></header>
+<header><div class="brand">GOLF STAFF TRAINER <span style="float:right">v1.5</span></div><div class="hero">毎日5分、接客力を鍛える。</div><div class="sub">基礎知識・フィッティング・コンペ運営</div></header>
 <main>
 <section id="home">
  <div class="panel">
@@ -37,6 +37,8 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10
   <button class="tile" onclick="show('practice')"><div class="emoji">🛠️</div><b>接客・実践問題</b><span>お客様の悩みから提案を考える</span></button>
   <button class="tile" onclick="show('balls')"><div class="emoji">⛳</div><b>ゴルフボール研究</b><span>構造・性能・6メーカー比較・接客</span></button>
   <button class="tile" onclick="show('diagnosis')"><div class="emoji">🩺</div><b>悩み別・具体的改善提案</b><span>原因から調整・商品提案まで</span></button>
+  <button class="tile" onclick="show('liefit')"><div class="emoji">📐</div><b>ライ角・スペック選び</b><span>アップライト／フラットの判断と提案</span></button>
+  <button class="tile" onclick="show('compe')"><div class="emoji">🏆</div><b>ゴルフコンペ知識</b><span>賞の種類・競技方法・基本ルール</span></button>
   <button class="tile" onclick="show('test')"><div class="emoji">🎯</div><b>確認テスト</b><span>5問で理解度チェック</span></button>
  </div>
  <div class="panel"><div class="row"><b>学習の記録</b><span class="tag">端末内に保存</span></div><div class="grid" style="margin-top:10px"><div><div class="metric" id="totalAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="totalCorrect">0</div><div class="muted">正解数</div></div></div><p class="muted">学習記録はこのiPhoneのブラウザ内に保存されます。ブラウザのデータ消去や端末変更に備えて、記録のバックアップをおすすめします。</p><button class="secondary" onclick="exportData()">学習記録をバックアップ</button> <button class="secondary" onclick="document.getElementById('importFile').click()">バックアップを復元</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>
@@ -151,6 +153,69 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10
  </div>
  <div class="panel"><h2>数値診断の練習</h2><p class="small">例：ドライバーでクラブスピード40 m/s、ボールスピード54 m/s、打ち出し16°、スピン3,600 rpm。最初に考えるべきことは？</p><details><summary><b>解説を見る</b></summary><p class="small">この4つの数値だけでクラブ交換を決めない。まず打点位置、アタックアングル、フェース角/クラブパス、キャリーと左右幅を追加確認する。ボールスピード/クラブスピードは約1.35だが、打点や計測のばらつきも確認する。</p></details></div>
 </section>
+
+<section id="liefit" class="hidden">
+ <div class="section-title">ライ角・スペック選びの実践</div>
+ <p class="muted">身長だけで決めず、長さ・構え・インパクト時の動的ライ・打点・弾道を合わせて判断します。右打ちを基本に説明します。左打ちは左右の方向表現を反転して考えます。</p>
+ <div class="panel"><h2>アップライト／フラットはいつ勧める？</h2>
+  <div class="listrow"><b>アップライト方向（標準よりライ角を大きく）を試す候補</b><div class="small">インパクトでトゥ側が下がる／トゥ側のソール接地が強いなど、クラブがプレーヤーに対してフラットに届いている証拠が複数ある場合。右打ちでは、過度にフラットなライはフェース向きにより右へ出やすくなることがあります。</div><div class="answer">提案例：標準 → 1°アップライトの試打用クラブで数球比較。出球方向・打点・ソール跡・左右幅が改善するか確認。改善すればその仕様を候補に。</div></div>
+  <div class="listrow"><b>フラット方向（標準よりライ角を小さく）を試す候補</b><div class="small">インパクトでトゥ側が浮く／ヒール側のソール接地が強いなど、クラブがプレーヤーに対してアップライトに届いている証拠が複数ある場合。右打ちでは、過度にアップライトなライは左への出球傾向を生むことがあります。</div><div class="answer">提案例：標準 → 1°フラットの試打用クラブで比較。左への出球が落ち着き、打点・方向のばらつきも改善するか確認。</div></div>
+  <p class="small"><b>重要：</b>「左に行くからフラット」「右に行くからアップライト」と即断しない。フェース角・クラブパス・打点・グリップ・構えでも方向は変わります。ライ角はその一要因です。</p>
+ </div>
+ <div class="panel"><h2>店頭での確認手順</h2>
+  <ol class="small"><li><b>現在のクラブ仕様を確認：</b>メーカー・モデル・番手・標準ライ角・クラブ長さを確認。メーカーやモデルで標準値は異なる。</li><li><b>長さを先に検討：</b>長さが変わると動的ライも変化するため、長さを決めてからライ角を再確認する。</li><li><b>構えと姿勢：</b>手元の位置、前傾、ボールとの距離、構えやすさを見る。身長や手首から床までの長さは初期目安で、最終決定ではない。</li><li><b>打点・動的ライ：</b>フェースの打点シール、メーカー推奨の縦線テスト、ライボード／ソールマークなど店舗の機材手順で確認。複数球の再現性を見る。</li><li><b>比較：</b>標準・アップライト・フラットの試打クラブを同じボール・同じ番手で比較し、出球・曲がり・打点・芝との接触を確認。</li><li><b>セット全体を確認：</b>1本だけで決めず、複数番手で傾向を確認。調整可能範囲や保証条件はメーカー仕様に従う。</li></ol>
+  <div class="answer"><b>接客トーク：</b>「身長だけでライ角は決められません。長さと構えを確認したうえで、実際に打った時の打点やソールの当たり方を見て、標準・アップライト・フラットを打ち比べましょう。」</div>
+ </div>
+ <div class="panel"><h2>ライ角以外に提案するスペック一覧</h2>
+  <details class="listrow"><summary><b>クラブ長さ</b></summary><p class="small">短くする候補：打点が散る、ミート率が安定しない、長く感じて振り遅れる。短尺で打点・方向が改善するか比較。長くする候補：構えに無理があり、適正な姿勢や打点が作りにくい場合。ただし長尺はミート率や方向性への影響を確認。</p></details>
+  <details class="listrow"><summary><b>シャフト重量</b></summary><p class="small">重すぎる：振り切れない、後半に疲れる、テンポが崩れる場合は軽量帯を比較。軽すぎる：手打ちやタイミングのばらつきが出る場合は重量を上げて比較。ヘッドスピードだけで決めず、打点と再現性を重視。</p></details>
+  <details class="listrow"><summary><b>フレックス・しなり方</b></summary><p class="small">硬くする／柔らかくするは表記だけで決めない。同じヘッドで重量・振動数・しなり感の違いを比較。タイミング、打点、ボールスピード、左右幅が改善する仕様を選ぶ。</p></details>
+  <details class="listrow"><summary><b>グリップ太さ・重量</b></summary><p class="small">握り込みすぎる、手首が動きにくい、指が余る／窮屈などを確認。太さ・形状・重量を変えて握りやすさと打点・フェース管理を比較。太くすれば必ず左が止まる、とは断定しない。</p></details>
+  <details class="listrow"><summary><b>ヘッド形状・重心・寛容性</b></summary><p class="small">芯を外した時の距離ロスや左右幅が大きいなら、高MOI・大きめヘッド・ワイドソールなどを比較。操作性や構えやすさを重視する人には別形状も候補。モデル名のイメージではなく試打結果で判断。</p></details>
+  <details class="listrow"><summary><b>ロフト・ウェッジのバウンス／ソール</b></summary><p class="small">高さ・キャリー・着地角・番手間距離に応じてロフト構成を調整。バンカーで刺さるならバウンスやソール幅、硬い砂で跳ねるなら別バウンス／グラインドを比較。砂質と入射角を必ず確認。</p></details>
+ </div>
+ <div class="panel"><h2>判断練習</h2>
+  <details><summary><b>例1：右打ち。アイアンが毎回左へ出る。すぐフラットにする？</b></summary><p class="small">まだ決めない。出球と曲がりを分け、フェース向き・パス・打点・長さ・動的ライを確認。トゥが浮く／ヒール側接地などアップライトの証拠が再現するなら、1°フラットを試打比較する。</p></details>
+  <details><summary><b>例2：右打ち。身長が高いのでアップライトを勧めてよい？</b></summary><p class="small">身長は初期目安の一つ。手首から床までの長さ、クラブ長さ、姿勢、動的ライ、打点を確認してから。背が高くても標準やフラットが合う場合がある。</p></details>
+  <details><summary><b>例3：ライボードの跡がヒール寄り。すぐフラット？</b></summary><p class="small">一度の跡だけで断定しない。打点・フェース向き・クラブパス・薄い/厚い当たりでも跡が変わる。再現性のあるショットの跡と球筋を合わせ、別の測定方法でも確認する。</p></details>
+ </div>
+</section>
+<section id="compe" class="hidden">
+ <div class="section-title">ゴルフコンペの知識</div>
+ <p class="muted">賞の意味、集計方式、当日のよくある取り決めを覚え、参加者や幹事に分かりやすく説明できるようにします。</p>
+ <div class="panel"><h2>よくある賞の種類</h2>
+  <div class="listrow"><b>順位賞</b><div class="small">優勝・準優勝・3位：通常はネットスコア順。ベストグロス（ベスグロ）：ハンディを引かないグロスが最も少ない人。</div></div>
+  <div class="listrow"><b>飛び賞・当日賞・月日賞</b><div class="small">5位・10位などの区切りの順位、開催日と同じ順位、開催月にちなんだ順位など。どの順位にするかは主催者が決める。</div></div>
+  <div class="listrow"><b>ブービー賞（BB）・ブービーメーカー賞（BM）</b><div class="small">BBは一般に下から2番目、BMは最下位。呼び方や対象順位はコンペ独自ルールで事前に明記。</div></div>
+  <div class="listrow"><b>ニアピン賞（NP）</b><div class="small">指定ホールで、通常は第1打をグリーン上に乗せた人のうちピンに最も近い人。ワンオン必須か、複数打目をどう扱うかなどは大会要項で決める。</div></div>
+  <div class="listrow"><b>ドラコン賞（DC）</b><div class="small">指定ホールで最も遠くへ飛ばした人。一般的にはフェアウェイ内に止まった球を対象とする。境界線・測定方法・同距離の場合を事前に決める。</div></div>
+  <div class="listrow"><b>その他の賞</b><div class="small">大波賞（OUT/INの差が大きい）、小波賞（差が小さい）、水平賞／おしどり賞（OUT/IN同スコア）、バーディー賞、イーグル賞、最多パー賞、参加賞、ベストドレッサー賞、珍プレー賞、若葉賞など。</div></div>
+  <p class="small">賞の名称や条件は公式ゴルフ規則で一律に決まっているものではなく、コンペの競技要項で定めます。</p>
+ </div>
+ <div class="panel"><h2>集計方法の基本</h2>
+  <details class="listrow"><summary><b>グロスとネット</b></summary><p class="small">グロス＝実際に打った合計打数。ネット＝グロスからハンディキャップを引いたスコア。例：グロス100、ハンディ20ならネット80。</p></details>
+  <details class="listrow"><summary><b>新ペリア（ダブルペリア）</b></summary><p class="small">18ホール中12ホールを隠しホールにして、隠しホールの打数から当日用ハンディを算出する方式。一般的な式は（隠し12ホールの合計×1.5－コースのパー）×0.8。パー72なら（隠し12ホール合計×1.5－72）×0.8。上限・下限、ダブルパーカット、端数処理は大会ごとの規定を確認。</p></details>
+  <details class="listrow"><summary><b>ペリア方式</b></summary><p class="small">隠しホールを6ホールにする方式。一般的な式は（隠し6ホール合計×3－コースのパー）×0.8。新ペリアとは隠しホール数と係数が異なる。</p></details>
+  <details class="listrow"><summary><b>同ネットの場合</b></summary><p class="small">年齢、グロス、ハンディ、最終ホールからのカウントバックなど、順位決定方法は大会要項で事前に決める。あとから都合よく決めない。</p></details>
+ </div>
+ <div class="panel"><h2>コンペでよくあるルール・確認事項</h2>
+  <details class="listrow"><summary><b>OKパット（コンシード）</b></summary><p class="small">ストロークプレーの一般ルールでは、同伴者が勝手にOKを出す仕組みではありません。OKを採用する場合は、コンペ独自の取り決めであることを明確にし、打数の扱いを全員で統一します。競技ゴルフではマッチプレーのコンシードと混同しない。</p></details>
+  <details class="listrow"><summary><b>6インチプレース</b></summary><p class="small">ボールを拾い上げて一定範囲に置き直すのは、採用するローカルルールがある場合だけ。範囲・置き直し可能な場所・リプレースとの違いを大会要項で明示。</p></details>
+  <details class="listrow"><summary><b>OB・紛失球</b></summary><p class="small">原則はストロークと距離の罰（1罰打を加えて元の場所から打ち直し）。前進できる特設ティーやローカルルールを採用する場合は、その大会・コースの規定を確認。見つからない可能性がある時は暫定球を宣言して打つ。</p></details>
+  <details class="listrow"><summary><b>ペナルティーエリア</b></summary><p class="small">赤杭・赤線、黄杭・黄線などで示される。救済方法は区域の色や状況で異なる。境界を最後に横切った地点など、規則に沿って処置する。現場ではコースのローカルルールも確認。</p></details>
+  <details class="listrow"><summary><b>アンプレヤブル</b></summary><p class="small">ペナルティーエリア外で自分の球をアンプレヤブルと判断した場合、原則1罰打で3つの救済方法（ストロークと距離、後方線上、2クラブレングス以内の横方向）から選ぶ。状況により制限があるため規則を確認。</p></details>
+  <details class="listrow"><summary><b>スコアカード・アテスト</b></summary><p class="small">各ホールの打数を正確に記録し、提出前に同伴者と確認。競技ではプレーヤーとマーカーの役割、署名、提出方法を競技要項に従う。</p></details>
+  <details class="listrow"><summary><b>プレー進行・マナー</b></summary><p class="small">前の組との間隔を空けない。準備ができた人から安全を確認してプレー（レディーゴルフ）。他人のプレー線上に立たない。バンカーをならし、グリーンのボールマークを直し、次の組に配慮する。</p></details>
+ </div>
+ <div class="panel"><h2>幹事が事前に決めること</h2><ol class="small"><li>競技方法（ストロークプレー／新ペリア等）</li><li>使用ティー、対象ホール、ニアピン・ドラコンの条件</li><li>OK、6インチ、前進ティーなどローカルな特別ルール</li><li>ハンディ上限、ダブルパーカット、端数処理</li><li>同ネット時の順位決定方法</li><li>賞の対象者・重複受賞の扱い・同順位の扱い</li><li>スコア提出方法、集計締切、表彰式の流れ</li></ol><div class="answer"><b>幹事の説明例：</b>「本日は新ペリア方式です。OKパットと6インチは大会特別ルールとして採用します。ニアピン・ドラコンの対象ホールと条件、同ネット時の順位決定方法は配布要項をご確認ください。」</div></div>
+ <div class="panel"><h2>コンペ知識クイズ</h2>
+  <details><summary><b>Q1：ベスグロとは？</b></summary><p class="small">ハンディを引かないグロススコアが最も少ない人。</p></details>
+  <details><summary><b>Q2：新ペリアの隠しホールは通常何ホール？</b></summary><p class="small">通常12ホール。OUT・INから各6ホールを設定する方式が一般的。</p></details>
+  <details><summary><b>Q3：OKパットや6インチは、すべてのコンペで自動的に使える？</b></summary><p class="small">いいえ。大会の競技要項や採用ローカルルールで決めます。</p></details>
+ </div>
+ <p class="muted">※規則の学習用概要です。実際の競技では最新のゴルフ規則、競技委員会の決定、コースのローカルルール、当日の競技要項を優先してください。</p>
+</section>
+
 <section id="test" class="hidden">
  <div class="row"><div class="section-title">5問クイックテスト</div><span class="tag">約3〜5分</span></div><div id="quizArea"><p class="small">基礎・メーカー・フィッティング・接客実践から5問を出題します。</p><button class="primary" onclick="beginQuiz()">テスト開始</button></div>
 </section>
@@ -158,7 +223,7 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10
  <div class="section-title">学習記録</div><div class="panel"><div class="grid"><div><div class="metric" id="recordAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="recordRate">0%</div><div class="muted">正答率</div></div></div><p id="recordHint" class="small"></p></div>
  <div class="panel"><b>復習のコツ</b><p class="small">間違えた問題は、答えを読むだけでなく「なぜ他の選択肢ではないのか」を説明してみましょう。接客で使える知識に変わります。</p></div>
 </section>
-<footer>GOLF STAFF TRAINER v1.4 · 悩み別具体策・商品提案・TrackMan診断</footer>
+<footer>GOLF STAFF TRAINER v1.5 · 悩み別具体策・商品提案・TrackMan診断</footer>
 </main>
 <nav class="bar">
  <button class="active" data-tab="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
