@@ -36,6 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <button class="tile" onclick="show('fit')"><div class="emoji">📊</div><b>フィッティング</b><span>数値を読んで提案する</span></button>
   <button class="tile" onclick="show('practice')"><div class="emoji">🛠️</div><b>接客・実践問題</b><span>お客様の悩みから提案を考える</span></button>
   <button class="tile" onclick="show('balls')"><div class="emoji">⛳</div><b>ゴルフボール研究</b><span>構造・性能・6メーカー比較・接客</span></button>
+  <button class="tile" onclick="show('diagnosis')"><div class="emoji">🩺</div><b>悩み別・数値診断</b><span>症状別の確認手順とTrackMan目安</span></button>
   <button class="tile" onclick="show('test')"><div class="emoji">🎯</div><b>確認テスト</b><span>5問で理解度チェック</span></button>
  </div>
  <div class="panel"><div class="row"><b>学習の記録</b><span class="tag">端末内に保存</span></div><div class="grid" style="margin-top:10px"><div><div class="metric" id="totalAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="totalCorrect">0</div><div class="muted">正解数</div></div></div><p class="muted">学習記録はこのiPhoneのブラウザ内に保存されます。ブラウザのデータ消去や端末変更に備えて、記録のバックアップをおすすめします。</p><button class="secondary" onclick="exportData()">学習記録をバックアップ</button> <button class="secondary" onclick="document.getElementById('importFile').click()">バックアップを復元</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>
@@ -127,6 +128,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  </div>
  <div class="panel"><h2>5. ボール選び・接客クイズ</h2><p class="small">「アプローチで止まらない」と相談されたとき、最初に確認することは？</p><div id="ballQuizChoices"></div><div id="ballQuizResult"></div></div>
 </section>
+<section id="diagnosis" class="hidden">
+ <div class="section-title">悩み別・実践診断</div>
+ <p class="muted">数値は単独で合否判定せず、打点・球筋・使用クラブ・本人の感覚と組み合わせて考えます。</p>
+ <div class="panel"><h2>ドライバーの悩み</h2>
+  <details class="listrow"><summary><b>右に曲がる・スライスする</b></summary><p class="small"><b>確認：</b>右に出て右へ曲がるのか、左に出て右へ曲がるのか。フェース角・クラブパス・フェーストゥパス・打点位置を確認。</p><p class="small"><b>考え方：</b>フェース向きと軌道の関係、ヒール打点など複数の可能性を検討。最初から「つかまるヘッド」「硬いシャフト」と決めつけない。</p><p class="small"><b>試す：</b>同じボール・同じクラブ条件で打点と球筋を確認し、必要ならティー高さ・ボール位置・ヘッド設定・シャフトを一つずつ比較。</p><div class="answer">接客例：「右に出る球と、途中から右へ曲がる球では確認する点が違います。まず球の出方と打点を見せてください」</div></details>
+  <details class="listrow"><summary><b>球が高すぎる・吹け上がる</b></summary><p class="small"><b>確認：</b>打点（特にフェース上部/下部）、打ち出し角、スピン量、アタックアングル、ヘッドスピード。</p><p class="small"><b>考え方：</b>高い球＝スピン過多とは限らない。打ち出し角とスピン、打点を分けて見る。</p><p class="small"><b>試す：</b>打点の安定、ロフト/スリーブ設定、ヘッド・シャフトの組み合わせを比較。変更は一度に一つ。</p><div class="answer">接客例：「高さだけでなく、回転数とフェースのどこに当たっているかも確認しましょう」</div></details>
+  <details class="listrow"><summary><b>飛距離が出ない</b></summary><p class="small"><b>確認：</b>クラブスピード、ボールスピード、スマッシュファクター、打ち出し角、スピン、キャリー、打点。</p><p class="small"><b>考え方：</b>速度不足か、ミート効率か、打ち出し条件か、方向のばらつきかを切り分ける。</p><p class="small"><b>試す：</b>打点改善→適正な打ち出し条件→ヘッド/シャフト比較の順で検討。最大飛距離だけでなく平均キャリーと左右幅も見る。</p><div class="answer">接客例：「ヘッドスピードを上げる以外にも、芯に当たる確率や打ち出し条件で伸ばせる余地があります」</div></details>
+ </div>
+ <div class="panel"><h2>フェアウェイウッド・アイアン</h2>
+  <details class="listrow"><summary><b>3番ウッドが上がらない</b></summary><p class="small"><b>確認：</b>地面からかティーアップか、打点、打ち出し角、スピン、キャリー、使用目的。</p><p class="small"><b>対策：</b>5番/7番ウッドやUTも含めて比較。番手の見栄より、必要なキャリーと高さで選ぶ。</p></details>
+  <details class="listrow"><summary><b>アイアンが左右に散る</b></summary><p class="small"><b>確認：</b>左右の出球と曲がり、フェース角・クラブパス、打点、ライ角、シャフト重量、長さ。</p><p class="small"><b>対策：</b>番手別の傾向を確認し、ライ角やシャフト変更は計測・試打の根拠を持って行う。</p></details>
+  <details class="listrow"><summary><b>アイアンの高さが出ない・止まらない</b></summary><p class="small"><b>確認：</b>ボールスピード、打ち出し角、スピン量、最高到達点、着地角、ロフト、打点。</p><p class="small"><b>対策：</b>飛距離だけでなくグリーンで止められる高さ・着地角・番手間のキャリー差を確認。ロフト設定の強いモデルでは特に注意。</p></details>
+ </div>
+ <div class="panel"><h2>TrackMan 数値の見方</h2><p class="small">下表はTrackManが公開しているツアー平均の参考値です。一般ゴルファーの目標値ではありません。単位はm/s・度・rpm・ヤード。</p>
+ <div class="listrow"><b>男子PGAツアー平均</b><div class="small">ドライバー：クラブスピード 51.4 m/s、ボールスピード 76.4 m/s、スマッシュ 1.49、打ち出し 10.4°、スピン 2,545 rpm、キャリー 282 yd（約258 m）</div></div>
+ <div class="listrow"><b>7番アイアン</b><div class="small">クラブスピード 41.1 m/s、ボールスピード 54.9 m/s、スマッシュ 1.34、打ち出し 16.1°、スピン 7,124 rpm、キャリー 176 yd（約161 m）</div></div>
+ <div class="answer"><b>実務での使い方</b><br>①まず同じお客様の現状値を測る ②複数球の中央値/平均とミス幅を見る ③ツアー値は性能理解の参考にとどめる ④お客様のヘッドスピード・体力・打点・使用ボールに合う条件を探す。</div>
+ <p class="muted">※ツアー平均は男子PGA TOURの公開データ。コース/レンジの計測条件や年度で変わります。数値は丸めています。一般ゴルファー向けの一律な「正解範囲」は設定していません。</p>
+ <p class="small"><a href="https://www.trackman.com/golf/trackman-averages" target="_blank" rel="noopener">TrackMan公式平均データを確認 ↗</a></p>
+ </div>
+ <div class="panel"><h2>数値診断の練習</h2><p class="small">例：ドライバーでクラブスピード40 m/s、ボールスピード54 m/s、打ち出し16°、スピン3,600 rpm。最初に考えるべきことは？</p><details><summary><b>解説を見る</b></summary><p class="small">この4つの数値だけでクラブ交換を決めない。まず打点位置、アタックアングル、フェース角/クラブパス、キャリーと左右幅を追加確認する。ボールスピード/クラブスピードは約1.35だが、打点や計測のばらつきも確認する。</p></details></div>
+</section>
 <section id="test" class="hidden">
  <div class="row"><div class="section-title">5問クイックテスト</div><span class="tag">約3〜5分</span></div><div id="quizArea"><p class="small">基礎・メーカー・フィッティング・接客実践から5問を出題します。</p><button class="primary" onclick="beginQuiz()">テスト開始</button></div>
 </section>
@@ -134,7 +157,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  <div class="section-title">学習記録</div><div class="panel"><div class="grid"><div><div class="metric" id="recordAnswered">0</div><div class="muted">回答数</div></div><div><div class="metric" id="recordRate">0%</div><div class="muted">正答率</div></div></div><p id="recordHint" class="small"></p></div>
  <div class="panel"><b>復習のコツ</b><p class="small">間違えた問題は、答えを読むだけでなく「なぜ他の選択肢ではないのか」を説明してみましょう。接客で使える知識に変わります。</p></div>
 </section>
-<footer>GOLF STAFF TRAINER v1.2 · ボール研究・実践問題を追加</footer>
+<footer>GOLF STAFF TRAINER v1.3 · 悩み別診断・TrackMan目安・出題改善</footer>
 </main>
 <nav class="bar">
  <button class="active" data-tab="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
@@ -262,8 +285,22 @@ function resetPractice(id){
  document.getElementById("practice"+id).innerHTML=c.opts.map((o,i)=>`<button class="choice" onclick="answerPractice(${id},${i})">${["A","B","C"][i]}. ${o}</button>`).join("");
 }
 
+
+questions.push(
+{q:"ドライバーが右に曲がる。最初に確認する組み合わせは？",o:["フェース角・クラブパス・打点","グリップの色だけ","ヘッド価格","ロフトだけ"],a:0,e:"出球と曲がりを分け、フェースと軌道の関係、打点を確認します。"},
+{q:"ドライバーの飛距離が出ない。切り分けに有効な数値は？",o:["クラブスピードだけ","ボールスピード・スマッシュ・打ち出し・スピン・打点","グリップ重量だけ","ヘッド体積だけ"],a:1,e:"速度・ミート効率・打ち出し条件を組み合わせて原因を探します。"},
+{q:"3番ウッドが地面から上がらないお客様に適切なのは？",o:["必ず3番を使い続けてもらう","使用場面とキャリーを聞き、5番/7番やUTも試す","ロフトを立てる","すぐシャフトを硬くする"],a:1,e:"必要な距離と使用場面に合わせ、番手の選択肢を広げます。"},
+{q:"アイアンが左に飛ぶとき、ライ角調整の前に見るべきことは？",o:["打点・出球・フェース向き・軌道・ソール跡","価格","ヘッドの色","発売年"],a:0,e:"ライ角だけが原因とは限りません。複数の情報を確認します。"},
+{q:"TrackManのツアー平均値は一般のお客様にどう使う？",o:["全員の目標値にする","その数値に届かなければ不適合と判断","参考情報として使い、本人の現状と目的を優先","数値は見ない"],a:2,e:"ツアー平均は参考値。一般ゴルファーの一律な合格ラインではありません。"},
+{q:"ドライバーのスピン量が多いとき、最初にすべきことは？",o:["すぐ低スピンヘッドに替える","打点・打ち出し角・アタックアングルも確認","必ずロフトを立てる","ボールを必ず硬くする"],a:1,e:"スピン量だけでは原因を特定できません。打点や打ち出し条件も見ます。"},
+{q:"アイアンの飛距離が番手ごとに重なる場合、何を確認する？",o:["番手表示だけ","各番手のキャリー差・高さ・着地角・打点","価格","シャフトの色"],a:1,e:"番手間の距離の階段と、グリーンで止められる弾道を確認します。"},
+{q:"TrackManのスマッシュファクターは何を示す？",o:["ボールスピードとクラブスピードの比","スピン軸","クラブ重量","打ち出し方向"],a:0,e:"ボールスピードをクラブスピードで割ったミート効率の目安です。"},
+{q:"お客様の試打比較で適切なのは？",o:["毎回違うボールと設定で打つ","条件をできるだけ揃え、複数球の傾向と本人の感覚を見る","一番飛んだ1球だけで決める","数値だけで決める"],a:1,e:"比較条件を揃え、平均的な結果・ばらつき・フィーリングを総合します。"},
+{q:"球が高いのにキャリーが伸びない場合、次に確認したいものは？",o:["打点・スピン・打ち出し・ボールスピード","クラブの色","購入時期だけ","グリップロゴ"],a:0,e:"高さだけで判断せず、回転数や打点、ボールスピードを確認します。"}
+);
 let quiz=[],qi=0,score=0;
-function beginQuiz(){quiz=[...questions].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;drawQuestion()}
+function shuffleArray(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function beginQuiz(){let recent=state.recentQuiz||[];let pool=questions.filter(q=>!recent.includes(q.q));if(pool.length<5){recent=[];pool=[...questions];}quiz=shuffleArray(pool).slice(0,5);state.recentQuiz=[...recent,...quiz.map(q=>q.q)].slice(-15);save();qi=0;score=0;drawQuestion()}
 function drawQuestion(){let q=quiz[qi];document.getElementById("quizArea").innerHTML=`<div class="muted">QUESTION ${qi+1} / 5</div><div class="progress"><i style="width:${qi*20}%"></i></div><h2 style="margin-top:15px">${q.q}</h2>${q.o.map((x,i)=>`<button class="choice" onclick="choose(${i})">${["A","B","C","D"][i]}. ${x}</button>`).join("")}<div id="feedback"></div>`}
 function choose(i){let q=quiz[qi];let buttons=[...document.querySelectorAll("#quizArea .choice")];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});let ok=i===q.a;if(ok)score++;state.answered++;if(ok)state.correct++;state.history.push({q:q.q,ok,date:new Date().toISOString()});save();document.getElementById("feedback").innerHTML=`<div class="answer"><b>${ok?"正解！":"惜しい！"}</b><br>${q.e}</div><button class="primary" onclick="nextQuestion()">${qi===4?"結果を見る":"次の問題へ"}</button>`}
 function nextQuestion(){qi++;if(qi<5)drawQuestion();else document.getElementById("quizArea").innerHTML=`<div class="panel"><div class="muted">RESULT</div><div class="metric">${score} / 5 問正解</div><p>${score>=4?"よくできました。接客で説明できるか声に出して復習しましょう。": "間違えた問題の解説を読み、もう一度挑戦しましょう。"}</p><button class="primary" onclick="beginQuiz()">もう一度テスト</button><button class="secondary" onclick="show('record')">学習記録を見る</button></div>`}
